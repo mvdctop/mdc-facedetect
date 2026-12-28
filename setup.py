@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import sys
 import sysconfig
 from copy import copy
@@ -7,7 +8,11 @@ from setuptools.command.build_ext import build_ext
 from setuptools import setup
 from pybind11.setup_helpers import Pybind11Extension
 
-__version__ = '1.0.0'
+from ast import literal_eval
+
+__version__ = literal_eval(next(line.split('=', 1)[1].strip() for line in
+    Path('src/mdc_facedetect/__init__.py').read_text(encoding='utf8').splitlines()
+    if line.startswith('__version__ =')))
 
 # ShiqiYu/YuNet 6e55db2de7f008c093048cc69384d98780a60cb4
 class VariantBuild(build_ext):
@@ -28,12 +33,14 @@ def variant(name, flags=()):
          'vendor/yunet/facedetectcnn-model.cpp', 'vendor/yunet/facedetectcnn-data.cpp'],
         include_dirs=['vendor/yunet'], define_macros=macros,
         depends=['vendor/yunet/facedetectcnn.h', 'vendor/yunet/facedetection_export.h'],
-        extra_compile_args=(['/utf-8', '/openmp'] if windows else []) + list(flags),
+        extra_compile_args=(['/utf-8', '/openmp'] if windows else openmp) + list(flags),
+        extra_link_args=openmp,
         cxx_std=17,
     )
 
 
 windows = sys.platform == 'win32'
+openmp = ['-fopenmp'] if sys.platform.startswith('linux') and os.getenv('MDC_OPENMP') == '1' else []
 target = sysconfig.get_platform().lower()
 mdc_facedetect_modules = [variant('core')]
 if target.endswith(('amd64', 'x86_64')):
@@ -58,6 +65,7 @@ setup(
     license="MIT AND BSD-3-Clause",
     packages=["mdc_facedetect"],
     package_dir={"mdc_facedetect": "src/mdc_facedetect"},
+    python_requires=">=3.9",
     classifiers=[
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
@@ -66,6 +74,9 @@ setup(
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
         "Programming Language :: C++",
         "Operating System :: POSIX :: Linux",
         "Operating System :: Microsoft :: Windows",

@@ -1,5 +1,4 @@
 import os
-import warnings
 from importlib import import_module
 
 from . import _core
@@ -8,26 +7,27 @@ from . import _core
 def _select_backend(candidates):
     for name in candidates:
         try:
-            return name, import_module('._' + name, __name__).detectRGB
+            return name, import_module('._' + name, __name__)
         except ImportError:
             continue
-    return 'generic', _core.detectRGB
+    return 'generic', _core
 
 
-backend, c_detectRGB = _select_backend(
+backend, _native = _select_backend(
     [] if os.getenv('MDC_FACEDETECT_GENERIC') == '1' else _core.cpu_backends()
 )
 
 
-def detectRGB(w: int, h: int, img: bytes):
-    '''
-    @param width: int, image width
-    @param height: int, image height
-    @param bytes: bytes, image RGB date in bytes
-    
-    @return: 
-        bboxe_and_confs: list[list[int]], each inner list is of form [x, y, w, h, confidence]
-    '''
-    if h > 960 or w > 960:
-        warnings.warn(f'Image size ({w}, {h}) is too large, it may cause detection performance degradation.')
-    return c_detectRGB(w, h, img)
+__version__ = '1.0.0'
+__all__ = ['detectRGB', 'detectBGR', 'backend', '__version__']
+Face = tuple[int, int, int, int, int]
+
+
+def detectRGB(w: int, h: int, img: bytes) -> list[Face]:
+    """Return (x, y, width, height, confidence) tuples for packed RGB bytes."""
+    return _native.detectRGB(w, h, img)
+
+
+def detectBGR(w: int, h: int, img: bytes) -> list[Face]:
+    """Like detectRGB, but accepts packed BGR bytes."""
+    return _native.detectBGR(w, h, img)

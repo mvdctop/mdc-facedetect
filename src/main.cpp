@@ -1,48 +1,55 @@
 #include "facedetectcnn.h"
-#include <cstdio>
-#include <cstring>
+#include <algorithm>
+#include <climits>
+#include <memory>
+#include <mutex>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 #include <string>
+#include <tuple>
 #include <vector>
 namespace py = pybind11;
 
-#define DETECT_BUFFER_SIZE 0x9000
+using Face = std::tuple<int, int, int, int, int>;
 
-std::vector<std::tuple<int, int, int, int, int>>
-detectRGB(int width, int height, const char *input_ptr) {
-  unsigned char *pBuffer = (unsigned char *)malloc(DETECT_BUFFER_SIZE);
-  if (!pBuffer) {
-    throw std::runtime_error("Can not alloc detect buffer.");
+// Shared by RGB and BGR within this backend. YuNet lazily writes global
+// filters on its first call; subsequent calls only read them.
+static std::once_flag initialized;
+
+static std::vector<Face> detect(int width, int height, py::bytes pixels, bool rgb) {
+  // YuNet stores coordinates as signed shorts and uses int byte offsets
+  // for intermediate feature maps (up to 128 bytes per half-size pixel).
+  if (width <= 0 || height <= 0 || width > SHRT_MAX || height > SHRT_MAX ||
+      ((width + 31) / 32) * ((height + 31) / 32) > INT_MAX / (16 * 16 * 128))
+    throw py::value_error("invalid or unsupported image dimensions");
+  const size_t size = size_t(width) * height * 3;
+  if (size_t(PyBytes_Size(pixels.ptr())) != size)
+    throw py::value_error("expected exactly width * height * 3 bytes");
+  const auto *src = reinterpret_cast<const unsigned char *>(PyBytes_AsString(pixels.ptr()));
+  py::gil_scoped_release release;
+  auto image = std::make_unique<unsigned char[]>(size);
+  if (rgb) {
+    for (size_t i = 0; i < size; i += 3) {
+      image[i] = src[i + 2];
+      image[i + 1] = src[i + 1];
+      image[i + 2] = src[i];
+    }
+  } else {
+    std::copy_n(src, size, image.get());
   }
-
-  int imageBufferSize = width * height * 3;
-  unsigned char *imageBuffer =
-      (unsigned char *)malloc(imageBufferSize * sizeof(unsigned char));
-  if (!pBuffer) {
-    throw std::runtime_error("Can not alloc image buffer.");
-  }
-  memcpy(imageBuffer, input_ptr, imageBufferSize * sizeof(unsigned char));
-  for (int idx = 0; idx < imageBufferSize; idx += 3) {
-    unsigned char r = imageBuffer[idx];
-    unsigned char b = imageBuffer[idx + 2];
-    imageBuffer[idx] = b;
-    imageBuffer[idx + 2] = r;
-  }
-
-  int *pResults = nullptr;
-  pResults = facedetect_cnn(pBuffer, imageBuffer, width, height, width * 3);
-
-  std::vector<std::tuple<int, int, int, int, int>> output;
-  int num_result = pResults ? pResults[0] : 0;
-  for (int i = 0; i < num_result; ++i) {
-    short *p = ((short *)(pResults + 1)) + 16 * i;
-    int confidence = p[0];
-    int x = p[1];
-    int y = p[2];
-    int w = p[3];
-    int h = p[4];
-    output.push_back(std::make_tuple(x, y, w, h, confidence));
+  alignas(int) unsigned char buffer[FACEDETECTION_RESULT_BUFFER_SIZE];
+  int *results = nullptr;
+  auto infer = [&] {
+    results = facedetect_cnn(buffer, image.get(), width, height, width * 3);
+    if (!results) throw std::runtime_error("YuNet inference failed");
+  };
+  std::call_once(initialized, infer);
+  if (!results) infer();
+  std::vector<Face> output;
+  for (int i = 0; i < results[0]; ++i) {
+    const auto *p = reinterpret_cast<const short *>(results + 1) +
+                    FACEDETECTION_RESULT_STRIDE_SHORTS * i;
+    output.emplace_back(p[1], p[2], p[3], p[4], p[0]);
   }
   return output;
 }
@@ -94,9 +101,7 @@ PYBIND11_MODULE(MDC_MODULE, m) {
 #ifdef MDC_BASELINE
   m.def("cpu_backends", &cpu_backends);
 #endif
-  m.doc() =
-      "A tiny and fast face detector with no numpy dependency"; // optional
-                                                                // module
-                                                                // docstring
-  m.def("detectRGB", &detectRGB, "detection function requires RGB bytes");
+  m.doc() = "YuNet face detection for packed pixels";
+  m.def("detectRGB", [](int w, int h, py::bytes img) { return detect(w, h, img, true); });
+  m.def("detectBGR", [](int w, int h, py::bytes img) { return detect(w, h, img, false); });
 }
