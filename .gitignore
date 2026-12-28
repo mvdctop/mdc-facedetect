@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Native build outputs
+*.pyd
+.idea/
+
+# Python build and test artifacts
+/build/
+/dist/
+*.egg-info/
+/PKG-INFO
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+/venv/
+/.venv/
