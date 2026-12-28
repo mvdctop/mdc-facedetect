@@ -1,4 +1,4 @@
-# 本地编译 mdc-facedetect
+# 本地编译 MDC FaceDetector
 
 [English](BUILD.en.md) | [简体中文](BUILD.zh-Hans.md) | [繁體中文](BUILD.zh-Hant.md) | [日本語](BUILD.ja.md) | [한국어](BUILD.ko.md) | [Español](BUILD.es.md)
 
@@ -80,7 +80,7 @@ python -m pip install .
 
 ```bash
 python -m build
-python -m pip install --no-index --find-links=dist --only-binary=:all: --force-reinstall mdc-facedetect
+python -m pip install --no-index --find-links=dist --only-binary=:all: --force-reinstall mdc-facedetector
 ```
 
 `dist/` 中的 `.tar.gz` 是源码包，`.whl` 是编译好的安装包。安装 wheel 时需匹配系统、架构和 Python ABI。本地 Linux 构建不保证符合 manylinux 要求。
@@ -95,16 +95,16 @@ python -m pip install --no-index --find-links=dist --only-binary=:all: --force-r
 
 ## 3. 验证安装
 
-安装包名为 `mdc-facedetect`，导入名为 `mdc_facedetect`。
+安装包名为 `mdc-facedetector`，导入名为 `mdc_facedetector`。
 
 ```bash
-python -c "import mdc_facedetect as m; print(m.__version__, m.backend, m.__file__); assert m.detectRGB(128, 128, bytes(128*128*3)) == []"
+python -c "import mdc_facedetector as m; print(m.__version__, m.backend, m.__file__); assert m.detectRGB(128, 128, bytes(128*128*3)) == []"
 ```
 
 检查安装文件并运行测试。pytest 和 psutil 仅用于测试。
 
 ```bash
-python -m pip show -f mdc-facedetect
+python -m pip show -f mdc-facedetector
 python -m pip install pytest psutil
 python -m pytest -q tests
 ```

@@ -1,4 +1,4 @@
-# mdc-facedetect 로컬 빌드
+# MDC FaceDetector 로컬 빌드
 
 [English](BUILD.en.md) | [简体中文](BUILD.zh-Hans.md) | [繁體中文](BUILD.zh-Hant.md) | [日本語](BUILD.ja.md) | [한국어](BUILD.ko.md) | [Español](BUILD.es.md)
 
@@ -80,7 +80,7 @@ wheel을 배포하려면 대신 다음 명령을 실행하세요.
 
 ```bash
 python -m build
-python -m pip install --no-index --find-links=dist --only-binary=:all: --force-reinstall mdc-facedetect
+python -m pip install --no-index --find-links=dist --only-binary=:all: --force-reinstall mdc-facedetector
 ```
 
 `dist/`의 `.tar.gz`는 소스이고 `.whl`은 빌드된 패키지입니다. 운영체제, 아키텍처, Python ABI가 일치하는 환경에 설치하세요. 로컬 Linux 빌드는 manylinux 호환을 보장하지 않습니다.
@@ -95,16 +95,16 @@ python -m pip install --no-index --find-links=dist --only-binary=:all: --force-r
 
 ## 3. 설치 확인
 
-패키지 이름은 `mdc-facedetect`이고 가져올 때는 `mdc_facedetect`를 사용합니다.
+패키지 이름은 `mdc-facedetector`이고 가져올 때는 `mdc_facedetector`를 사용합니다.
 
 ```bash
-python -c "import mdc_facedetect as m; print(m.__version__, m.backend, m.__file__); assert m.detectRGB(128, 128, bytes(128*128*3)) == []"
+python -c "import mdc_facedetector as m; print(m.__version__, m.backend, m.__file__); assert m.detectRGB(128, 128, bytes(128*128*3)) == []"
 ```
 
 설치된 파일을 확인하고 테스트를 실행하세요. pytest와 psutil은 테스트에만 필요합니다.
 
 ```bash
-python -m pip show -f mdc-facedetect
+python -m pip show -f mdc-facedetector
 python -m pip install pytest psutil
 python -m pytest -q tests
 ```

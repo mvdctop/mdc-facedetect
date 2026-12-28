@@ -1,4 +1,4 @@
-# mdc-facedetect のローカルビルド
+# MDC FaceDetector のローカルビルド
 
 [English](BUILD.en.md) | [简体中文](BUILD.zh-Hans.md) | [繁體中文](BUILD.zh-Hant.md) | [日本語](BUILD.ja.md) | [한국어](BUILD.ko.md) | [Español](BUILD.es.md)
 
@@ -80,7 +80,7 @@ wheel を配布する場合は代わりに次を実行します。
 
 ```bash
 python -m build
-python -m pip install --no-index --find-links=dist --only-binary=:all: --force-reinstall mdc-facedetect
+python -m pip install --no-index --find-links=dist --only-binary=:all: --force-reinstall mdc-facedetector
 ```
 
 `dist/` の `.tar.gz` はソース、`.whl` はビルド済みパッケージです。OS、アーキテクチャ、Python ABI が一致する環境で使用してください。Linux でのローカルビルドは manylinux 互換とは限りません。
@@ -95,16 +95,16 @@ python -m pip install --no-index --find-links=dist --only-binary=:all: --force-r
 
 ## 3. インストールの確認
 
-パッケージ名は `mdc-facedetect`、インポート名は `mdc_facedetect` です。
+パッケージ名は `mdc-facedetector`、インポート名は `mdc_facedetector` です。
 
 ```bash
-python -c "import mdc_facedetect as m; print(m.__version__, m.backend, m.__file__); assert m.detectRGB(128, 128, bytes(128*128*3)) == []"
+python -c "import mdc_facedetector as m; print(m.__version__, m.backend, m.__file__); assert m.detectRGB(128, 128, bytes(128*128*3)) == []"
 ```
 
 インストールされたファイルを確認してテストを実行します。pytest と psutil はテスト専用です。
 
 ```bash
-python -m pip show -f mdc-facedetect
+python -m pip show -f mdc-facedetector
 python -m pip install pytest psutil
 python -m pytest -q tests
 ```

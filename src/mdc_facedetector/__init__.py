@@ -14,7 +14,7 @@ def _select_backend(candidates):
 
 
 backend, _native = _select_backend(
-    [] if os.getenv('MDC_FACEDETECT_GENERIC') == '1' else _core.cpu_backends()
+    [] if os.getenv('MDC_FACEDETECTOR_GENERIC') == '1' else _core.cpu_backends()
 )
 
 

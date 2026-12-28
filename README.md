@@ -1,12 +1,14 @@
-# mdc-facedetect
+# MDC FaceDetector
+
+A lightweight face detection library based on YuNet.
 
 **English** | [简体中文](README/README.zh-Hans.md) | [繁體中文](README/README.zh-Hant.md) | [日本語](README/README.ja.md) | [한국어](README/README.ko.md) | [Español](README/README.es.md)
 
-mdc-facedetect is an open-source component of [mvdctop/Movie_Data_Capture](https://github.com/mvdctop/Movie_Data_Capture).
+MDC FaceDetector is an open-source component of [mvdctop/Movie_Data_Capture](https://github.com/mvdctop/Movie_Data_Capture).
 
 The face detection core comes from [ShiqiYu/YuNet](https://github.com/ShiqiYu/YuNet). The Python bindings are based on slimeface by Wwupup.
 
-## Why mdc-facedetect?
+## Why MDC FaceDetector?
 
 - **Lightweight:** No third-party Python runtime dependencies. You don't need NumPy or OpenCV.
 - **Works offline:** YuNet weights are built into the extension. No model download on first use.
@@ -17,12 +19,12 @@ The face detection core comes from [ShiqiYu/YuNet](https://github.com/ShiqiYu/Yu
 
 With a C++17 compiler installed, run `python -m pip install .` from this directory.
 
-[Build mdc-facedetect locally — Windows / Linux / macOS](README/BUILD.en.md)
+[Build MDC FaceDetector locally — Windows / Linux / macOS](README/BUILD.en.md)
 
 ## Usage
 
 ```python
-from mdc_facedetect import detectRGB
+from mdc_facedetector import detectRGB
 
 width, height = 128, 128
 rgb = bytes(width * height * 3)  # Replace with packed RGB pixels.
@@ -46,12 +48,12 @@ at build time to enable OpenMP with a compatible toolchain and runtime.
 
 At import time, x86-64 builds try AVX-512, then AVX2 with FMA. ARM64
 builds try NEON. Unsupported or unavailable variants fall back to the generic
-implementation. Check `mdc_facedetect.backend` or set `MDC_FACEDETECT_GENERIC=1`
+implementation. Check `mdc_facedetector.backend` or set `MDC_FACEDETECTOR_GENERIC=1`
 before import to disable acceleration. Do not use global native CPU flags when
 building portable wheels.
 
 ## Licenses
 
-Original contributions to mdc-facedetect are licensed under the [MIT License](LICENSE).
+Original contributions to MDC FaceDetector are licensed under the [MIT License](LICENSE).
 Inherited slimeface code and bundled YuNet code retain their original BSD licenses.
 See [LICENSE](LICENSE), [LICENSE.slimeface](LICENSE.slimeface) and [vendor/yunet/LICENSE](vendor/yunet/LICENSE).

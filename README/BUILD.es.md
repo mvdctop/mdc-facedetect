@@ -1,4 +1,4 @@
-# Compilar mdc-facedetect localmente
+# Compilar MDC FaceDetector localmente
 
 [English](BUILD.en.md) | [简体中文](BUILD.zh-Hans.md) | [繁體中文](BUILD.zh-Hant.md) | [日本語](BUILD.ja.md) | [한국어](BUILD.ko.md) | [Español](BUILD.es.md)
 
@@ -80,7 +80,7 @@ Para distribuir un wheel, usa estos comandos en su lugar:
 
 ```bash
 python -m build
-python -m pip install --no-index --find-links=dist --only-binary=:all: --force-reinstall mdc-facedetect
+python -m pip install --no-index --find-links=dist --only-binary=:all: --force-reinstall mdc-facedetector
 ```
 
 En `dist/`, el archivo `.tar.gz` contiene las fuentes y el `.whl` es el paquete compilado. El sistema operativo, la arquitectura y la ABI de Python deben coincidir. Una compilación local en Linux no garantiza la compatibilidad con manylinux.
@@ -95,16 +95,16 @@ Al importar, el paquete selecciona un motor o recurre a `generic`. Para crear wh
 
 ## 3. Verificar la instalación
 
-El paquete se instala como `mdc-facedetect` y se importa como `mdc_facedetect`.
+El paquete se instala como `mdc-facedetector` y se importa como `mdc_facedetector`.
 
 ```bash
-python -c "import mdc_facedetect as m; print(m.__version__, m.backend, m.__file__); assert m.detectRGB(128, 128, bytes(128*128*3)) == []"
+python -c "import mdc_facedetector as m; print(m.__version__, m.backend, m.__file__); assert m.detectRGB(128, 128, bytes(128*128*3)) == []"
 ```
 
 Consulta los archivos instalados y ejecuta las pruebas. Solo las pruebas necesitan pytest y psutil.
 
 ```bash
-python -m pip show -f mdc-facedetect
+python -m pip show -f mdc-facedetector
 python -m pip install pytest psutil
 python -m pytest -q tests
 ```

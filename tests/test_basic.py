@@ -1,8 +1,8 @@
-import mdc_facedetect
+import mdc_facedetector
 
 
 def test_blank_rgb():
-    assert mdc_facedetect.detectRGB(128, 128, bytes(128 * 128 * 3)) == []
+    assert mdc_facedetector.detectRGB(128, 128, bytes(128 * 128 * 3)) == []
 
 
 def test_dispatch(monkeypatch):
@@ -12,10 +12,10 @@ def test_dispatch(monkeypatch):
         calls.append(module)
         if module == '._avx512':
             raise ImportError
-        return mdc_facedetect._core
+        return mdc_facedetector._core
 
-    monkeypatch.setattr(mdc_facedetect, 'import_module', load)
-    select = mdc_facedetect._select_backend
+    monkeypatch.setattr(mdc_facedetector, 'import_module', load)
+    select = mdc_facedetector._select_backend
     assert select([])[0] == 'generic'
     assert not calls
     assert select(['avx512', 'avx2'])[0] == 'avx2'
@@ -27,9 +27,9 @@ def test_dispatch(monkeypatch):
 def test_available_backends():
     from importlib import import_module
     import os
-    names = mdc_facedetect._core.cpu_backends()
-    expected = names[0] if names and os.getenv('MDC_FACEDETECT_GENERIC') != '1' else 'generic'
-    assert mdc_facedetect.backend == expected
+    names = mdc_facedetector._core.cpu_backends()
+    expected = names[0] if names and os.getenv('MDC_FACEDETECTOR_GENERIC') != '1' else 'generic'
+    assert mdc_facedetector.backend == expected
     for name in ['core'] + names:
-        module = import_module('mdc_facedetect._' + name)
+        module = import_module('mdc_facedetector._' + name)
         assert module.detectRGB(128, 128, bytes(128 * 128 * 3)) == []
