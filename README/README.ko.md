@@ -1,8 +1,8 @@
 # MDC FaceDetector
 
-YuNet 기반의 경량 얼굴 검출 라이브러리입니다.
-
 [English](../README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | **한국어** | [Español](README.es.md)
+
+YuNet 기반의 경량 얼굴 검출 라이브러리입니다.
 
 MDC FaceDetector는 [mvdctop/Movie_Data_Capture](https://github.com/mvdctop/Movie_Data_Capture) 프로젝트의 오픈 소스 구성 요소입니다.
 

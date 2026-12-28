@@ -1,8 +1,8 @@
 # MDC FaceDetector
 
-基於 YuNet 的輕量級人臉偵測函式庫。
-
 [English](../README.md) | [简体中文](README.zh-Hans.md) | **繁體中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md)
+
+基於 YuNet 的輕量級人臉偵測函式庫。
 
 MDC FaceDetector 是 [mvdctop/Movie_Data_Capture](https://github.com/mvdctop/Movie_Data_Capture) 的開源元件。
 

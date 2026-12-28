@@ -1,8 +1,8 @@
 # MDC FaceDetector
 
-YuNet をベースにした軽量な顔検出ライブラリです。
-
 [English](../README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | **日本語** | [한국어](README.ko.md) | [Español](README.es.md)
+
+YuNet をベースにした軽量な顔検出ライブラリです。
 
 MDC FaceDetector は [mvdctop/Movie_Data_Capture](https://github.com/mvdctop/Movie_Data_Capture) のオープンソースコンポーネントです。
 

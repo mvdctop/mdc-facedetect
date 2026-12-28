@@ -1,8 +1,8 @@
 # MDC FaceDetector
 
-A lightweight face detection library based on YuNet.
-
 **English** | [简体中文](README/README.zh-Hans.md) | [繁體中文](README/README.zh-Hant.md) | [日本語](README/README.ja.md) | [한국어](README/README.ko.md) | [Español](README/README.es.md)
+
+A lightweight face detection library based on YuNet.
 
 MDC FaceDetector is an open-source component of [mvdctop/Movie_Data_Capture](https://github.com/mvdctop/Movie_Data_Capture).
 
