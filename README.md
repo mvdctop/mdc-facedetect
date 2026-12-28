@@ -6,7 +6,7 @@ A lightweight face detection library based on YuNet.
 
 MDC FaceDetector is an open-source component of [mvdctop/Movie_Data_Capture](https://github.com/mvdctop/Movie_Data_Capture).
 
-The face detection core comes from [ShiqiYu/YuNet](https://github.com/ShiqiYu/YuNet). The Python bindings are based on slimeface by Wwupup.
+The face detection core comes from [ShiqiYu/YuNet](https://github.com/ShiqiYu/YuNet).
 
 ## Why MDC FaceDetector?
 
@@ -55,5 +55,4 @@ building portable wheels.
 ## Licenses
 
 Original contributions to MDC FaceDetector are licensed under the [MIT License](LICENSE).
-Inherited slimeface code and bundled YuNet code retain their original BSD licenses.
-See [LICENSE](LICENSE), [LICENSE.slimeface](LICENSE.slimeface) and [vendor/yunet/LICENSE](vendor/yunet/LICENSE).
+Bundled YuNet code retains its original [BSD license](vendor/yunet/LICENSE).

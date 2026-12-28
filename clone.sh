@@ -11,5 +11,8 @@ git -C "$tmp/YuNet" fetch --depth 1 https://github.com/ShiqiYu/YuNet "$revision"
 git -C "$tmp/YuNet" checkout -q --detach FETCH_HEAD
 mkdir -p vendor/yunet
 cp -R "$tmp/YuNet/src/." vendor/yunet/
-cp "$tmp/YuNet/LICENSE" vendor/yunet/
+# Keep the additional libfacedetection copyright notice when syncing YuNet.
+sed '/^Copyright (c) 2015-2019, Shiqi Yu/a\
+Copyright (c) 2023-2025, Shiqi Yu, all rights reserved.
+' "$tmp/YuNet/LICENSE" > vendor/yunet/LICENSE
 git -C "$tmp/YuNet" log -1 --format='Synced YuNet %H'

@@ -1,4 +1,4 @@
-include LICENSE LICENSE.slimeface README.md clone.sh
+include LICENSE README.md clone.sh
 recursive-include README *.md
 recursive-include tests *.py *.zlib *.md
 recursive-include src *.py *.cpp

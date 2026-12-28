@@ -88,5 +88,5 @@ setup(
     ],
     cmdclass={'build_ext': VariantBuild},
     ext_modules=mdc_facedetector_modules,
-    license_files=['LICENSE', 'LICENSE.slimeface', 'vendor/yunet/LICENSE'],
+    license_files=['LICENSE', 'vendor/yunet/LICENSE'],
 )

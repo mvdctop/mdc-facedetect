@@ -6,7 +6,7 @@
 
 MDC FaceDetector 是 [mvdctop/Movie_Data_Capture](https://github.com/mvdctop/Movie_Data_Capture) 的開源元件。
 
-人臉偵測核心來自 [ShiqiYu/YuNet](https://github.com/ShiqiYu/YuNet)。Python 繫結以 Wwupup 開發的 [slimeface](../LICENSE.slimeface) 為基礎，執行時不需要 NumPy。
+人臉偵測核心來自 [ShiqiYu/YuNet](https://github.com/ShiqiYu/YuNet)。執行時不需要 NumPy。
 
 ## 為什麼選擇 MDC FaceDetector？
 
@@ -41,4 +41,4 @@ for x, y, w, h, confidence in faces:
 
 ## 授權條款
 
-MDC FaceDetector 的原創程式碼採用 [MIT 授權條款](../LICENSE)。沿用的 [slimeface](../LICENSE.slimeface) 程式碼與隨附的 [YuNet 程式碼](../vendor/yunet/LICENSE) 仍適用各自原有的 BSD 授權條款。
+MDC FaceDetector 的原創程式碼採用 [MIT 授權條款](../LICENSE)。隨附的 [YuNet 程式碼](../vendor/yunet/LICENSE) 仍適用原有的 BSD 授權條款。
